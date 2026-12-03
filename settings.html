@@ -1,0 +1,137 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Configurações | Meta Inteligente</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="topbar">
+  <div class="brand-mark">M</div>
+  <div>
+    <p class="eyebrow">CONTROLE FINANCEIRO PESSOAL</p>
+    <h1>Meta <span>Inteligente</span></h1>
+  </div>
+
+  <button class="settings-button" id="backToHome" type="button" aria-label="Voltar ao início">
+    ←
+  </button>
+</header>
+
+    <main>
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CONFIGURAÇÕES</p>
+            <h2>Minha conta</h2>
+          </div>
+          <span class="step">01</span>
+        </div>
+
+        <p class="muted">
+          Gerencie suas informações e a segurança da sua conta.
+        </p>
+
+        <div class="notice" style="margin-top:18px">
+            <strong>Conta conectada</strong>
+            <p id="accountEmail" class="small">Carregando informações...</p>
+        </div>
+
+      </section>
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SEGURANÇA</p>
+              <h2>Alterar senha</h2>
+            </div>
+            <span class="step">02</span>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Nova senha
+              <input
+                type="password"
+                id="newPassword"
+                placeholder="Digite a nova senha"
+                minlength="6"
+              >
+            </label>
+
+            <label>
+              Confirmar nova senha
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Repita a nova senha"
+                minlength="6"
+              >
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="primary" id="changePassword" type="button">
+              Atualizar senha
+            </button>
+          </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SESSÃO</p>
+            <h2>Sair da conta</h2>
+          </div>
+          <span class="step">03</span>
+          </div>
+
+          <p class="muted">
+            Encerre sua sessão neste dispositivo com segurança.
+          </p>
+
+        <div class="actions">
+          <button class="secondary" id="logoutButton" type="button">
+            Sair da conta
+          </button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ZONA DE PERIGO</p>
+            <h2>Excluir minha conta</h2>
+          </div>
+          <span class="step">04</span>
+        </div>
+
+        <p class="muted">
+          Essa ação é permanente. Sua conta e todos os seus dados financeiros
+          serão excluídos.
+        </p>
+
+        <div class="actions">
+          <button class="secondary" id="deleteAccount" type="button">
+            Excluir minha conta permanentemente
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      Meta <span>Inteligente</span> · Sua organização financeira
+    </footer>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

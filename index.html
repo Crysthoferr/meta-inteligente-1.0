@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Meta Inteligente</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">M</div>
+      <div><p class="eyebrow">CONTROLE FINANCEIRO PESSOAL</p><h1>Meta <span>Inteligente</span></h1></div>
+      <span class="local-tag">● Dados salvos neste dispositivo</span>
+      <button class="settings-button" id="openSettings" type="button" aria-label="Abrir configurações">
+      ⚙️
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div><p class="eyebrow">SEU PRÓXIMO OBJETIVO COMEÇA AQUI</p>
+          <h2>Transforme seus ganhos<br><span>em conquistas.</span></h2>
+          <p class="muted">Planeje sua meta, entenda seus custos e acompanhe sua evolução semana após semana.</p>
+        </div>
+        <div class="hero-icon">↗</div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">01 / PLANEJAMENTO</p><h2>Defina sua meta</h2></div><span class="step">01</span></div>
+        <div class="form-grid three">
+          <label>Valor do objetivo (R$)<input id="goal" type="number" min="0" step="0.01" placeholder="Ex.: 5000"></label>
+          <label>Prazo (meses)<input id="months" type="number" min="1" step="1" value="6"></label>
+          <label>Dias de trabalho por semana<input id="workdays" type="number" min="1" max="7" step="1" value="6"></label>
+        </div>
+        <p class="hint">O cálculo considera os dias em que você trabalha. Ajuste a quantidade de dias por semana para refletir sua rotina.</p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">02 / ROTINA</p><h2>Ganhos e despesas do dia</h2></div><span class="step">02</span></div>
+        <div class="form-grid">
+          <label>Quanto você ganha por dia (R$)<input id="income" type="number" min="0" step="0.01" placeholder="Ex.: 180"></label>
+          <div class="expense-area">
+            <div class="expense-title"><label>Despesas diárias estimadas</label><span class="hint">Edite os valores conforme sua realidade</span></div>
+            <div id="expenseRows" class="expense-rows"></div>
+            <button class="text-button" id="addExpense" type="button">＋ Adicionar categoria</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="calculate" type="button">Calcular minha meta <span>→</span></button>
+          <span class="hint" id="calcStatus" aria-live="polite">Preencha os campos para simular.</span>
+        </div>
+      </section>
+
+      <section id="results" class="results hidden">
+        <div class="section-heading"><div><p class="eyebrow">03 / RESULTADO DA SIMULAÇÃO</p><h2>Seu plano de ação</h2></div><span class="step">03</span></div>
+        <div class="result-grid">
+          <article class="highlight-card"><p>Você precisa guardar por dia</p><strong id="savePerDay">R$ 0,00</strong><small id="savePerWeek">R$ 0,00 por semana</small></article>
+          <article class="metric-card"><span>Saldo estimado por dia</span><strong id="dailyNet">R$ 0,00</strong><small>Ganhos menos despesas</small></article>
+          <article class="metric-card"><span>Despesas por dia</span><strong id="dailyCosts">R$ 0,00</strong><small id="costShare">0% dos ganhos</small></article>
+          <article class="metric-card"><span>Projeção ao fim do prazo</span><strong id="projection">R$ 0,00</strong><small id="projectionStatus">Considerando sua rotina</small></article>
+        </div>
+        <div class="notice" id="feasibility"></div>
+        <div class="charts-grid">
+          <article class="chart-card"><div class="chart-head"><div><h3>Distribuição dos gastos</h3><p>Participação de cada categoria</p></div></div><div class="chart-wrap"><canvas id="expenseChart" width="340" height="240"></canvas><div id="expenseLegend" class="legend"></div></div></article>
+          <article class="chart-card"><div class="chart-head"><div><h3>Para onde vai seu ganho</h3><p>Divisão estimada de um dia</p></div></div><div id="allocation" class="allocation"></div></article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">04 / ACOMPANHAMENTO</p><h2>Registrar um dia</h2></div><span class="step">04</span></div>
+        <p class="muted small">Registre o que realmente ganhou e gastou. O histórico semanal e os gráficos serão atualizados com esses lançamentos.</p>
+        <div class="form-grid three">
+          <label>Data<input id="recordDate" type="date"></label>
+          <label>Ganhos do dia (R$)<input id="recordIncome" type="number" min="0" step="0.01" placeholder="0,00"></label>
+          <label>Gastos do dia (R$)<input id="recordExpenses" type="number" min="0" step="0.01" placeholder="0,00"></label>
+        </div>
+        <label class="full-label">Detalhe dos gastos (opcional)<input id="recordNote" type="text" maxlength="100" placeholder="Ex.: gasolina e almoço"></label>
+        <div class="actions"><button class="secondary" id="saveRecord" type="button">＋ Registrar dia</button><span class="hint" id="recordStatus" aria-live="polite"></span></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">05 / EVOLUÇÃO REAL</p><h2>Resumo semanal</h2></div><span class="step">05</span></div>
+        <div class="week-summary">
+          <div><span>Ganhos registrados</span><strong id="weekIncome">R$ 0,00</strong></div>
+          <div><span>Custos registrados</span><strong id="weekCosts">R$ 0,00</strong></div>
+          <div><span>Saldo da semana</span><strong id="weekBalance">R$ 0,00</strong></div>
+          <div><span>Guardado para a meta*</span><strong id="weekSaved">R$ 0,00</strong></div>
+        </div>
+        <p class="hint">*Estimativa: saldo positivo da semana, limitado ao valor da meta semanal planejada. Não representa uma transferência bancária real.</p>
+        <div class="chart-card weekly-card"><div class="chart-head"><div><h3>Ganhos x custos — últimos 7 dias</h3><p>Valores dos registros diários</p></div></div><canvas id="weeklyChart" width="720" height="250"></canvas></div>
+        <div class="table-wrap"><table><thead><tr><th>Data</th><th>Ganhos</th><th>Gastos</th><th>Saldo</th><th>Detalhe</th><th></th></tr></thead><tbody id="historyBody"><tr><td colspan="6" class="empty">Nenhum dia registrado ainda.</td></tr></tbody></table></div>
+      </section>
+
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">06 / EVOLUÇÃO FINANCEIRA</p>
+            <h2>Relatório mensal</h2>
+          </div>
+          <span class="step">06</span>
+        </div>
+
+        <div class="field">
+          <label for="monthPicker">Selecionar mês</label>
+          <input type="month" id="monthPicker">
+        </div>
+
+        <div class="week-summary">
+          <div>
+            <span>Ganhos do mês</span>
+            <strong id="monthIncome">R$ 0,00</strong>
+          </div>
+          <div>
+            <span>Gastos do mês</span>
+            <strong id="monthCosts">R$ 0,00</strong>
+          </div>
+          <div>
+            <span>Saldo do mês</span>
+            <strong id="monthBalance">R$ 0,00</strong>
+          </div>
+          <div>
+            <span>Resultado anterior</span>
+            <strong id="monthPrevious">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <div class="week-summary">
+          <div>
+            <span>Variação dos ganhos</span>
+            <strong id="monthIncomeChange">0%</strong>
+          </div>
+          <div>
+            <span>Variação dos gastos</span>
+            <strong id="monthCostsChange">0%</strong>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <h3>Ganhos x gastos mensais</h3>
+              <p>Comparação financeira do mês selecionado</p>
+            </div>
+          </div>
+          <canvas id="monthlyChart" width="720" height="250"></canvas>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">07 / DESEMPENHO</p>
+            <h2>Evolução financeira</h2>
+          </div>
+          <span class="step">07</span>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <h3>Evolução do saldo</h3>
+              <p>Resultado financeiro dos últimos 6 meses</p>
+            </div>
+          </div>
+
+          <canvas id="balanceEvolutionChart" width="720" height="250"></canvas>
+        </div>
+      </section>
+
+
+
+      <footer>Meta Inteligente <span>•</span> Seus dados ficam armazenados localmente no navegador.</footer>
+    </main>
+  </div>
+  <div id="auth-screen" class="auth-screen">
+  <div class="auth-card">
+    <h1>Meta Inteligente</h1>
+    <p>Acesse sua conta para continuar</p>
+
+    <form id="auth-form">
+      <label for="auth-email">E-mail</label>
+      <input
+        type="email"
+        id="auth-email"
+        autocomplete="username"
+        placeholder="Seu e-mail"
+        required
+      >
+
+      <label for="auth-password">Senha</label>
+      <input
+        type="password"
+        id="auth-password"
+        autocomplete="current-password"
+        placeholder="Sua senha"
+        minlength="6"
+        required
+      >
+
+      <button type="submit" id="auth-submit">Entrar</button>
+
+      <button type="button" id="auth-toggle">
+        Criar uma conta
+      </button>
+
+      <p id="auth-message" role="status"></p>
+    </form>
+  </div>
+</div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
