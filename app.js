@@ -57,31 +57,63 @@ function migrateLegacyStorage() {
 }
 
 
-// Salva as categorias no Supabase sem apagar as existentes
+
+// Sincroniza as categorias com o Supabase,
+// incluindo a exclusão das categorias removidas.
 async function syncCategories() {
   const user = await getCurrentUser();
 
-  
-const data = expenses.map((expense, index) => ({
-  user_id: user.id,
-  name: expense.name,
-  type: 'expense',
-  icon: expense.icon || '📌',
-  value: Number(expense.value) || 0,
-  sort_order: index
-}));
+  // Busca as categorias de despesas já salvas na nuvem
+  const { data: cloudCategories, error: fetchError } =
+    await window.supabaseClient
+      .from('categories')
+      .select('name')
+      .eq('user_id', user.id)
+      .eq('type', 'expense');
 
+  if (fetchError) throw fetchError;
 
-  if (data.length === 0) return;
+  // Identifica categorias que existem na nuvem,
+  // mas não existem mais na lista local
+  for (const category of cloudCategories || []) {
+    const stillExists = expenses.some(
+      expense => expense.name === category.name
+    );
 
-  const { error } = await window.supabaseClient
-    .from('categories')
-    .upsert(data, {
-      onConflict: 'user_id,name'
-    });
+    if (!stillExists) {
+      const { error: deleteError } = await window.supabaseClient
+        .from('categories')
+        .delete()
+        .eq('user_id', user.id)
+        .eq('type', 'expense')
+        .eq('name', category.name);
 
-  if (error) throw error;
+      if (deleteError) throw deleteError;
+    }
+  }
+
+  // Prepara as categorias atuais para sincronização
+  const data = expenses.map((expense, index) => ({
+    user_id: user.id,
+    name: expense.name,
+    type: 'expense',
+    icon: expense.icon || '📌',
+    value: Number(expense.value) || 0,
+    sort_order: index
+  }));
+
+  // Atualiza ou insere as categorias existentes
+  if (data.length > 0) {
+    const { error } = await window.supabaseClient
+      .from('categories')
+      .upsert(data, {
+        onConflict: 'user_id,name'
+      });
+
+    if (error) throw error;
+  }
 }
+
 
 
 
@@ -201,7 +233,7 @@ async function loadCloudCategories() {
     return;
   }
 
-  if (data && data.length > 0) {
+  if (data) {
     expenses = data.map(category => ({
       name: category.name,
       icon: category.icon || '📌',
