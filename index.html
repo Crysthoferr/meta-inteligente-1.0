@@ -27,31 +27,69 @@
         <div class="hero-icon">↗</div>
       </section>
 
-      <section class="panel">
-        <div class="section-heading"><div><p class="eyebrow">01 / PLANEJAMENTO</p><h2>Defina sua meta</h2></div><span class="step">01</span></div>
-        <div class="form-grid three">
-          <label>Valor do objetivo (R$)<input id="goal" type="number" min="0" step="0.01" placeholder="Ex.: 5000"></label>
-          <label>Prazo (meses)<input id="months" type="number" min="1" step="1" value="6"></label>
-          <label>Dias de trabalho por semana<input id="workdays" type="number" min="1" max="7" step="1" value="6"></label>
-        </div>
-        <p class="hint">O cálculo considera os dias em que você trabalha. Ajuste a quantidade de dias por semana para refletir sua rotina.</p>
-      </section>
+      
+<section class="panel planning-panel">
 
-      <section class="panel">
-        <div class="section-heading"><div><p class="eyebrow">02 / ROTINA</p><h2>Ganhos e despesas do dia</h2></div><span class="step">02</span></div>
-        <div class="form-grid">
-          <label>Quanto você ganha por dia (R$)<input id="income" type="number" min="0" step="0.01" placeholder="Ex.: 180"></label>
-          <div class="expense-area">
-            <div class="expense-title"><label>Despesas diárias estimadas</label><span class="hint">Edite os valores conforme sua realidade</span></div>
-            <div id="expenseRows" class="expense-rows"></div>
-            <button class="text-button" id="addExpense" type="button">＋ Adicionar categoria</button>
-          </div>
+  <div class="planning-block">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">01 / PLANEJAMENTO</p>
+        <h2>Defina sua meta</h2>
+      </div>
+      <span class="step">01</span>
+    </div>
+
+    <div class="form-grid three">
+      <label>Valor do objetivo (R$)
+        <input id="goal" type="number" min="0" step="0.01" placeholder="Ex.: 5000">
+      </label>
+
+      <label>Prazo (meses)
+        <input id="months" type="number" min="1" step="1" value="6">
+      </label>
+
+      <label>Dias de trabalho por semana
+        <input id="workdays" type="number" min="1" max="7" step="1" value="6">
+      </label>
+    </div>
+
+    <p class="hint">O cálculo considera os dias em que você trabalha. Ajuste a quantidade de dias por semana para refletir sua rotina.</p>
+  </div>
+
+  <div class="planning-block">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">02 / ROTINA</p>
+        <h2>Ganhos e despesas do dia</h2>
+      </div>
+      <span class="step">02</span>
+    </div>
+
+    <div class="form-grid">
+      <label>Quanto você ganha por dia (R$)
+        <input id="income" type="number" min="0" step="0.01" placeholder="Ex.: 180">
+      </label>
+
+      <div class="expense-area">
+        <div class="expense-title">
+          <label>Despesas diárias estimadas</label>
+          <span class="hint">Edite os valores conforme sua realidade</span>
         </div>
-        <div class="actions">
-          <button class="primary" id="calculate" type="button">Calcular minha meta <span>→</span></button>
-          <span class="hint" id="calcStatus" aria-live="polite">Preencha os campos para simular.</span>
-        </div>
-      </section>
+
+        <div id="expenseRows" class="expense-rows"></div>
+
+        <button class="text-button" id="addExpense" type="button">＋ Adicionar categoria</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="calculate" type="button">Calcular minha meta <span>→</span></button>
+      <span class="hint" id="calcStatus" aria-live="polite">Preencha os campos para simular.</span>
+    </div>
+  </div>
+
+</section>
+
 
       <section id="results" class="results hidden">
         <div class="section-heading"><div><p class="eyebrow">03 / RESULTADO DA SIMULAÇÃO</p><h2>Seu plano de ação</h2></div><span class="step">03</span></div>
